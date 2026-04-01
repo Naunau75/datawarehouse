@@ -1,0 +1,13 @@
+ecommerce_dw:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'postgres') }}"
+      user: admin
+      password: password
+      port: 5432
+      dbname: ecommerce_dw
+      schema: public # Default to public, will be overridden by dbt_project schemas defined
+      threads: 2
+      keepalives_idle: 0

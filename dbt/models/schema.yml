@@ -1,0 +1,62 @@
+version: 2
+
+sources:
+  - name: ecom_raw
+    schema: raw
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+
+models:
+  - name: stg_customers
+    description: "Nettoyage des données brutes clients"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_products
+    description: "Nettoyage des données du catalogue produits"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_orders
+    description: "Nettoyage de la table des commandes avec normalisation des statuts"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_order_items
+    description: "Nettoyage des lignes de commande"
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: "Dimension table: Clients (SCD Type 2 pour l'adresse)"
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+      - name: is_current_record
+        description: "True si c'est la dernière adresse à jour du client"
+
+  - name: dim_products
+    description: "Dimension table: Produits et catégories associées"
+  
+  - name: dim_date
+    description: "Dimension table: Calendrier"
+
+  - name: fact_orders
+    description: "Fact table: Résumé avec métriques par commande"
+  
+  - name: fact_order_items
+    description: "Fact table: Détail au grain produit acheté"
